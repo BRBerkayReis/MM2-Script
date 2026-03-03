@@ -1,0 +1,1885 @@
+local UserInputService = game:GetService("UserInputService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local Camera = workspace.CurrentCamera
+
+local Player = Players.LocalPlayer
+local Mouse = Player:GetMouse()
+
+local gunCleaned = true
+
+local ScriptGui = Instance.new("ScreenGui")
+local Main_1 = Instance.new("Frame")
+local UICorner_1 = Instance.new("UICorner")
+local Menu_1 = Instance.new("Frame")
+local Player_1 = Instance.new("Frame")
+local PlayerIcon_1 = Instance.new("ImageLabel")
+local DisplayName_1 = Instance.new("TextLabel")
+local PlayerName_1 = Instance.new("TextLabel")
+local Container_1 = Instance.new("ScrollingFrame")
+local PlayerUtils_1 = Instance.new("TextButton")
+local UICorner_2 = Instance.new("UICorner")
+local Title_1 = Instance.new("TextLabel")
+local UIListLayout_1 = Instance.new("UIListLayout")
+local UIPadding_1 = Instance.new("UIPadding")
+local Title_2 = Instance.new("Frame")
+local GameName_1 = Instance.new("TextLabel")
+local UIStroke_1 = Instance.new("UIStroke")
+local Creator_1 = Instance.new("TextLabel")
+local UIStroke_2 = Instance.new("UIStroke")
+local Exit_1 = Instance.new("TextButton")
+local UIStroke_3 = Instance.new("UIStroke")
+local Reduce_1 = Instance.new("TextButton")
+local UIStroke_4 = Instance.new("UIStroke")
+local Roles_1 = Instance.new("Frame")
+local UIListLayout_2 = Instance.new("UIListLayout")
+local Murderer_1 = Instance.new("Frame")
+local UICorner_3 = Instance.new("UICorner")
+local Icon_1 = Instance.new("ImageLabel")
+local Sheriff_1 = Instance.new("Frame")
+local UICorner_4 = Instance.new("UICorner")
+local Icon_2 = Instance.new("ImageLabel")
+
+local Container_2 = Instance.new("Frame")
+local PlayerUtils_2 = Instance.new("ScrollingFrame")
+local UIListLayout_3 = Instance.new("UIListLayout")
+local UICorner_5 = Instance.new("UICorner")
+
+local Speed_1 = Instance.new("Frame")
+local UICorner_6 = Instance.new("UICorner")
+local Title_3 = Instance.new("TextLabel")
+local TextBox_1 = Instance.new("TextBox")
+local UIPadding_2 = Instance.new("UIPadding")
+
+local Noclip_1 = Instance.new("Frame")
+local UICorner_7 = Instance.new("UICorner")
+local Title_4 = Instance.new("TextLabel")
+local Button_1 = Instance.new("TextButton")
+local UICorner_8 = Instance.new("UICorner")
+local Value_1 = Instance.new("BoolValue")
+
+local Fly_1 = Instance.new("Frame")
+local UICorner_9 = Instance.new("UICorner")
+local Title_5 = Instance.new("TextLabel")
+local Button_2 = Instance.new("TextButton")
+local UICorner_10 = Instance.new("UICorner")
+local Value_2 = Instance.new("BoolValue")
+
+local FlySpeed_1 = Instance.new("Frame")
+local UICorner_11 = Instance.new("UICorner")
+local Title_6 = Instance.new("TextLabel")
+local TextBox_2 = Instance.new("TextBox")
+
+local Settings_1 = Instance.new("TextButton")
+local UICorner_12 = Instance.new("UICorner")
+local Title_7 = Instance.new("TextLabel")
+
+local Settings_2 = Instance.new("ScrollingFrame")
+local UICorner_13 = Instance.new("UICorner")
+local UIPadding_3 = Instance.new("UIPadding")
+local UIListLayout_4 = Instance.new("UIListLayout")
+
+local TextLabel_1 = Instance.new("TextLabel")
+
+local ESP_1 = Instance.new("TextButton")
+local UICorner_14 = Instance.new("UICorner")
+local Title_8 = Instance.new("TextLabel")
+
+local ESP_2 = Instance.new("ScrollingFrame")
+local UICorner_15 = Instance.new("UICorner")
+local UIPadding_4 = Instance.new("UIPadding")
+local UIListLayout_5 = Instance.new("UIListLayout")
+
+local InnocentsESP_1 = Instance.new("Frame")
+local UICorner_16 = Instance.new("UICorner")
+local Button_3 = Instance.new("TextButton")
+local UICorner_17 = Instance.new("UICorner")
+local Value_3 = Instance.new("BoolValue")
+local Title_9 = Instance.new("TextLabel")
+
+ScriptGui.Name = "ScriptGui"
+ScriptGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+ScriptGui.ResetOnSpawn = false
+ScriptGui.IgnoreGuiInset = true
+
+Main_1.Name = "Main"
+Main_1.Parent = ScriptGui
+Main_1.AnchorPoint = Vector2.new(0.5, 0.5)
+Main_1.BackgroundColor3 = Color3.fromRGB(61,61,61)
+Main_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Main_1.BorderSizePixel = 0
+Main_1.Position = UDim2.new(0.5, 3,0.5, 63)
+Main_1.Size = UDim2.new(0.25, 0, 0.45, 0)
+
+UICorner_1.Parent = Main_1
+UICorner_1.CornerRadius = UDim.new(0,20)
+
+Menu_1.Name = "Menu"
+Menu_1.Parent = Main_1
+Menu_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Menu_1.BackgroundTransparency = 1
+Menu_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Menu_1.BorderSizePixel = 0
+Menu_1.Position = UDim2.new(0, 0,0.125, 0)
+Menu_1.Size = UDim2.new(0.400000006, 0,0.875, 0)
+
+Player_1.Name = "Player"
+Player_1.Parent = Menu_1
+Player_1.AnchorPoint = Vector2.new(0.5, 0)
+Player_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Player_1.BackgroundTransparency = 1
+Player_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Player_1.BorderSizePixel = 0
+Player_1.Position = UDim2.new(0.5, 0,0.86500001, 0)
+Player_1.Size = UDim2.new(0.949999988, 0,0.125, 0)
+
+PlayerIcon_1.Name = "PlayerIcon"
+PlayerIcon_1.Parent = Player_1
+PlayerIcon_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+PlayerIcon_1.BackgroundTransparency = 1
+PlayerIcon_1.BorderColor3 = Color3.fromRGB(0,0,0)
+PlayerIcon_1.BorderSizePixel = 0
+PlayerIcon_1.Size = UDim2.new(0.25, 0,1, 0)
+PlayerIcon_1.Image = ""
+PlayerIcon_1.ScaleType = Enum.ScaleType.Fit
+
+DisplayName_1.Name = "DisplayName"
+DisplayName_1.Parent = Player_1
+DisplayName_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+DisplayName_1.BackgroundTransparency = 1
+DisplayName_1.BorderColor3 = Color3.fromRGB(0,0,0)
+DisplayName_1.BorderSizePixel = 0
+DisplayName_1.Position = UDim2.new(0.275000006, 0,0, 0)
+DisplayName_1.Size = UDim2.new(0.699999988, 0,0.550000012, 0)
+DisplayName_1.Font = Enum.Font.Unknown
+DisplayName_1.Text = "DisplayName"
+DisplayName_1.TextColor3 = Color3.fromRGB(255,255,255)
+DisplayName_1.TextScaled = true
+DisplayName_1.TextSize = 14
+DisplayName_1.TextWrapped = true
+
+PlayerName_1.Name = "PlayerName"
+PlayerName_1.Parent = Player_1
+PlayerName_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+PlayerName_1.BackgroundTransparency = 1
+PlayerName_1.BorderColor3 = Color3.fromRGB(0,0,0)
+PlayerName_1.BorderSizePixel = 0
+PlayerName_1.Position = UDim2.new(0.275000006, 0,0.550000012, 0)
+PlayerName_1.Size = UDim2.new(0.699999988, 0,0.349999994, 0)
+PlayerName_1.Font = Enum.Font.Unknown
+PlayerName_1.Text = "@PlayerName"
+PlayerName_1.TextColor3 = Color3.fromRGB(124,124,124)
+PlayerName_1.TextScaled = true
+PlayerName_1.TextSize = 14
+PlayerName_1.TextWrapped = true
+
+Container_1.Name = "Container"
+Container_1.Parent = Menu_1
+Container_1.Active = true
+Container_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Container_1.BackgroundTransparency = 1
+Container_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Container_1.BorderSizePixel = 0
+Container_1.Size = UDim2.new(0.949999988, 0,0.850000024, 0)
+Container_1.ClipsDescendants = true
+Container_1.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Container_1.BottomImage = "rbxasset://textures/ui/Scroll/scroll-bottom.png"
+Container_1.CanvasPosition = Vector2.new(0, 0)
+Container_1.CanvasSize = UDim2.new(0, 0,0, 0)
+Container_1.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
+Container_1.HorizontalScrollBarInset = Enum.ScrollBarInset.None
+Container_1.MidImage = "rbxasset://textures/ui/Scroll/scroll-middle.png"
+Container_1.ScrollBarImageColor3 = Color3.fromRGB(98,98,98)
+Container_1.ScrollBarImageTransparency = 0
+Container_1.ScrollBarThickness = 6
+Container_1.ScrollingDirection = Enum.ScrollingDirection.XY
+Container_1.TopImage = "rbxasset://textures/ui/Scroll/scroll-top.png"
+Container_1.VerticalScrollBarInset = Enum.ScrollBarInset.None
+Container_1.VerticalScrollBarPosition = Enum.VerticalScrollBarPosition.Right
+
+PlayerUtils_1.Name = "PlayerUtils"
+PlayerUtils_1.Parent = Container_1
+PlayerUtils_1.Active = true
+PlayerUtils_1.BackgroundColor3 = Color3.fromRGB(61,61,61)
+PlayerUtils_1.BorderColor3 = Color3.fromRGB(0,0,0)
+PlayerUtils_1.BorderSizePixel = 0
+PlayerUtils_1.Size = UDim2.new(0.899999976, 0,0.125, 0)
+PlayerUtils_1.Font = Enum.Font.SourceSans
+PlayerUtils_1.Text = ""
+PlayerUtils_1.TextSize = 14
+
+UICorner_2.Parent = PlayerUtils_1
+UICorner_2.CornerRadius = UDim.new(0,10)
+
+Title_1.Name = "Title"
+Title_1.Parent = PlayerUtils_1
+Title_1.AnchorPoint = Vector2.new(0, 0.5)
+Title_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_1.BackgroundTransparency = 1
+Title_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_1.BorderSizePixel = 0
+Title_1.Position = UDim2.new(0.0500000007, 0,0.5, 0)
+Title_1.Size = UDim2.new(0.699999988, 0,0.899999976, 0)
+Title_1.Font = Enum.Font.Unknown
+Title_1.Text = "Player Utils"
+Title_1.TextColor3 = Color3.fromRGB(255,255,255)
+Title_1.TextScaled = true
+Title_1.TextSize = 14
+Title_1.TextWrapped = true
+Title_1.TextXAlignment = Enum.TextXAlignment.Left
+
+Settings_1.Name = "Settings"
+Settings_1.LayoutOrder = 4
+Settings_1.Parent = Container_1
+Settings_1.Active = true
+Settings_1.BackgroundColor3 = Color3.fromRGB(61,61,61)
+Settings_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Settings_1.BorderSizePixel = 0
+Settings_1.Size = UDim2.new(0.899999976, 0,0.125, 0)
+Settings_1.Font = Enum.Font.SourceSans
+Settings_1.Text = ""
+Settings_1.TextSize = 14
+
+UICorner_12.Parent = Settings_1
+UICorner_12.CornerRadius = UDim.new(0,10)
+
+Title_7.Name = "Title"
+Title_7.Parent = Settings_1
+Title_7.AnchorPoint = Vector2.new(0, 0.5)
+Title_7.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_7.BackgroundTransparency = 1
+Title_7.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_7.BorderSizePixel = 0
+Title_7.Position = UDim2.new(0.0500000007, 0,0.5, 0)
+Title_7.Size = UDim2.new(0.699999988, 0,0.899999976, 0)
+Title_7.Font = Enum.Font.Unknown
+Title_7.Text = "Settings"
+Title_7.TextColor3 = Color3.fromRGB(255,255,255)
+Title_7.TextScaled = true
+Title_7.TextSize = 14
+Title_7.TextWrapped = true
+Title_7.TextXAlignment = Enum.TextXAlignment.Left
+
+ESP_1.Name = "ESP"
+ESP_1.LayoutOrder = 1
+ESP_1.Parent = Container_1
+ESP_1.Active = true
+ESP_1.BackgroundColor3 = Color3.fromRGB(61,61,61)
+ESP_1.BorderColor3 = Color3.fromRGB(0,0,0)
+ESP_1.BorderSizePixel = 0
+ESP_1.Size = UDim2.new(0.899999976, 0,0.125, 0)
+ESP_1.Font = Enum.Font.SourceSans
+ESP_1.Text = ""
+ESP_1.TextSize = 14
+
+UICorner_14.Parent = ESP_1
+UICorner_14.CornerRadius = UDim.new(0,10)
+
+Title_8.Name = "Title"
+Title_8.Parent = ESP_1
+Title_8.AnchorPoint = Vector2.new(0, 0.5)
+Title_8.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_8.BackgroundTransparency = 1
+Title_8.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_8.BorderSizePixel = 0
+Title_8.Position = UDim2.new(0.0500000007, 0,0.5, 0)
+Title_8.Size = UDim2.new(0.699999988, 0,0.899999976, 0)
+Title_8.Font = Enum.Font.Unknown
+Title_8.Text = "ESP"
+Title_8.TextColor3 = Color3.fromRGB(255,255,255)
+Title_8.TextScaled = true
+Title_8.TextSize = 14
+Title_8.TextWrapped = true
+Title_8.TextXAlignment = Enum.TextXAlignment.Left
+
+local Combat_1 = Instance.new("TextButton")
+local UICorner_Combat = Instance.new("UICorner")
+local Title_Combat = Instance.new("TextLabel")
+
+Combat_1.Name = "Combat"
+Combat_1.LayoutOrder = 2 
+Combat_1.Parent = Container_1
+Combat_1.Active = true
+Combat_1.BackgroundColor3 = Color3.fromRGB(61, 61, 61)
+Combat_1.BorderSizePixel = 0
+Combat_1.Size = UDim2.new(0.899999976, 0, 0.125, 0)
+Combat_1.Font = Enum.Font.SourceSans
+Combat_1.Text = ""
+
+UICorner_Combat.Parent = Combat_1
+UICorner_Combat.CornerRadius = UDim.new(0, 10)
+
+Title_Combat.Name = "Title"
+Title_Combat.Parent = Combat_1
+Title_Combat.AnchorPoint = Vector2.new(0, 0.5)
+Title_Combat.BackgroundTransparency = 1
+Title_Combat.Position = UDim2.new(0.05, 0, 0.5, 0)
+Title_Combat.Size = UDim2.new(0.7, 0, 0.9, 0)
+Title_Combat.Font = Enum.Font.Unknown
+Title_Combat.Text = "Combat"
+Title_Combat.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title_Combat.TextScaled = true
+Title_Combat.TextXAlignment = Enum.TextXAlignment.Left
+
+UIListLayout_1.Parent = Container_1
+UIListLayout_1.Padding = UDim.new(0,10)
+UIListLayout_1.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_1.SortOrder = Enum.SortOrder.LayoutOrder
+
+UIPadding_1.Parent = Container_1
+UIPadding_1.PaddingBottom = UDim.new(0,10)
+UIPadding_1.PaddingTop = UDim.new(0,10)
+
+Title_2.Name = "Title"
+Title_2.Parent = Main_1
+Title_2.BackgroundColor3 = Color3.fromRGB(61,61,61)
+Title_2.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_2.BorderSizePixel = 0
+Title_2.Size = UDim2.new(1, 0,0.125, 0)
+local UICORNER = Instance.new("UICorner", Title_2)
+UICORNER.CornerRadius = UDim.new(0,20)
+
+-- FARM YAN MENÜ BUTONU (Sol Panel)
+local Farm_1 = Instance.new("TextButton")
+local UICorner_Farm = Instance.new("UICorner")
+local Title_Farm = Instance.new("TextLabel")
+
+Farm_1.Name = "Farm"
+Farm_1.LayoutOrder = 3 -- Combat'ın altına gelmesi için
+Farm_1.Parent = Container_1
+Farm_1.Active = true
+Farm_1.BackgroundColor3 = Color3.fromRGB(61, 61, 61)
+Farm_1.BorderSizePixel = 0
+Farm_1.Size = UDim2.new(0.899999976, 0, 0.125, 0)
+Farm_1.Font = Enum.Font.SourceSans
+Farm_1.Text = ""
+
+UICorner_Farm.Parent = Farm_1
+UICorner_Farm.CornerRadius = UDim.new(0, 10)
+
+Title_Farm.Name = "Title"
+Title_Farm.Parent = Farm_1
+Title_Farm.AnchorPoint = Vector2.new(0, 0.5)
+Title_Farm.BackgroundTransparency = 1
+Title_Farm.Position = UDim2.new(0.05, 0, 0.5, 0)
+Title_Farm.Size = UDim2.new(0.7, 0, 0.9, 0)
+Title_Farm.Font = Enum.Font.Unknown
+Title_Farm.Text = "Farm"
+Title_Farm.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title_Farm.TextScaled = true
+Title_Farm.TextXAlignment = Enum.TextXAlignment.Left-- FARM SAYFASI (Sağ Panel)
+local Farm_2 = Instance.new("ScrollingFrame")
+local UICorner_Farm2 = Instance.new("UICorner")
+local UIPadding_Farm2 = Instance.new("UIPadding")
+local UIListLayout_Farm2 = Instance.new("UIListLayout")
+
+Farm_2.Name = "Farm"
+Farm_2.Parent = Container_2
+Farm_2.Active = true
+Farm_2.BackgroundColor3 = Color3.fromRGB(83, 83, 83)
+Farm_2.BorderSizePixel = 0
+Farm_2.Size = UDim2.new(1, 0, 1, 0)
+Farm_2.ScrollBarThickness = 6
+Farm_2.Visible = false -- Başlangıçta gizli
+Farm_2.AutomaticCanvasSize = Enum.AutomaticSize.Y
+
+UICorner_Farm2.Parent = Farm_2
+UICorner_Farm2.CornerRadius = UDim.new(0, 10)
+
+UIListLayout_Farm2.Parent = Farm_2
+UIListLayout_Farm2.Padding = UDim.new(0, 10)
+UIListLayout_Farm2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_Farm2.SortOrder = Enum.SortOrder.LayoutOrder
+
+UIPadding_Farm2.Parent = Farm_2
+UIPadding_Farm2.PaddingBottom = UDim.new(0, 10)
+UIPadding_Farm2.PaddingTop = UDim.new(0, 10)
+
+GameName_1.Name = "GameName"
+GameName_1.Parent = Title_2
+GameName_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+GameName_1.BackgroundTransparency = 1
+GameName_1.BorderColor3 = Color3.fromRGB(0,0,0)
+GameName_1.BorderSizePixel = 0
+GameName_1.Position = UDim2.new(0.025, 0, 0.025, 0)
+GameName_1.Size = UDim2.new(0.224999994, 0,0.5, 0)
+GameName_1.Font = Enum.Font.Unknown
+GameName_1.Text = "Murder Mystery 2"
+GameName_1.TextColor3 = Color3.fromRGB(255,255,255)
+GameName_1.TextScaled = true
+GameName_1.TextSize = 14
+GameName_1.TextWrapped = true
+
+UIStroke_1.Parent = GameName_1
+UIStroke_1.Thickness = 3
+
+Creator_1.Name = "Creator"
+Creator_1.Parent = Title_2
+Creator_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Creator_1.BackgroundTransparency = 1
+Creator_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Creator_1.BorderSizePixel = 0
+Creator_1.Position = UDim2.new(0.025, 0,0.525, 0)
+Creator_1.Size = UDim2.new(0.224999994, 0,0.375, 0)
+Creator_1.Font = Enum.Font.Unknown
+Creator_1.Text = "By BRBerkayReis"
+Creator_1.TextColor3 = Color3.fromRGB(61,218,66)
+Creator_1.TextScaled = true
+Creator_1.TextSize = 14
+Creator_1.TextWrapped = true
+
+UIStroke_2.Parent = Creator_1
+UIStroke_2.Thickness = 3
+
+Exit_1.Name = "Exit"
+Exit_1.Parent = Title_2
+Exit_1.Active = true
+Exit_1.AnchorPoint = Vector2.new(0, 0.5)
+Exit_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Exit_1.BackgroundTransparency = 1
+Exit_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Exit_1.BorderSizePixel = 0
+Exit_1.Position = UDim2.new(0.869000018, 0,0.5, 0)
+Exit_1.Size = UDim2.new(0.100000001, 0,0.699999988, 0)
+Exit_1.Font = Enum.Font.SourceSansBold
+Exit_1.Text = "X"
+Exit_1.TextColor3 = Color3.fromRGB(232,70,70)
+Exit_1.TextScaled = true
+Exit_1.TextSize = 14
+Exit_1.TextWrapped = true
+
+UIStroke_3.Parent = Exit_1
+UIStroke_3.Thickness = 3
+
+Reduce_1.Name = "Reduce"
+Reduce_1.Parent = Title_2
+Reduce_1.Active = true
+Reduce_1.AnchorPoint = Vector2.new(0, 0.5)
+Reduce_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Reduce_1.BackgroundTransparency = 1
+Reduce_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Reduce_1.BorderSizePixel = 0
+Reduce_1.Position = UDim2.new(0.76869148, 0,0.499999911, 0)
+Reduce_1.Size = UDim2.new(0.100000001, 0,1, 0)
+Reduce_1.Font = Enum.Font.SourceSansBold
+Reduce_1.Text = "-"
+Reduce_1.TextColor3 = Color3.fromRGB(255,255,255)
+Reduce_1.TextScaled = true
+Reduce_1.TextSize = 14
+Reduce_1.TextWrapped = true
+
+UIStroke_4.Parent = Reduce_1
+UIStroke_4.Thickness = 3
+
+Roles_1.Name = "Roles"
+Roles_1.Parent = Title_2
+Roles_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Roles_1.BackgroundTransparency = 1
+Roles_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Roles_1.BorderSizePixel = 0
+Roles_1.Position = UDim2.new(0.248771042, 0,0, 0)
+Roles_1.Size = UDim2.new(0.519920409, 0,1, 0)
+
+UIListLayout_2.Parent = Roles_1
+UIListLayout_2.Padding = UDim.new(0,10)
+UIListLayout_2.FillDirection = Enum.FillDirection.Horizontal
+UIListLayout_2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_2.SortOrder = Enum.SortOrder.LayoutOrder
+UIListLayout_2.VerticalAlignment = Enum.VerticalAlignment.Center
+
+Murderer_1.Name = "Murderer"
+Murderer_1.Parent = Roles_1
+Murderer_1.AnchorPoint = Vector2.new(0, 0.5)
+Murderer_1.BackgroundColor3 = Color3.fromRGB(232,70,70)
+Murderer_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Murderer_1.BorderSizePixel = 0
+Murderer_1.Position = UDim2.new(0.5, 0,0.5, 0)
+Murderer_1.Size = UDim2.new(0.200000003, 0,0.899999976, 0)
+
+UICorner_3.Parent = Murderer_1
+UICorner_3.CornerRadius = UDim.new(0,10)
+
+Icon_1.Name = "Icon"
+Icon_1.Parent = Murderer_1
+Icon_1.AnchorPoint = Vector2.new(0.5, 0.5)
+Icon_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Icon_1.BackgroundTransparency = 1
+Icon_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Icon_1.BorderSizePixel = 0
+Icon_1.Position = UDim2.new(0.5, 0,0.5, 0)
+Icon_1.Size = UDim2.new(0.899999976, 0,0.899999976, 0)
+Icon_1.ScaleType = Enum.ScaleType.Fit
+
+Sheriff_1.Name = "Sheriff"
+Sheriff_1.Parent = Roles_1
+Sheriff_1.AnchorPoint = Vector2.new(0, 0.5)
+Sheriff_1.BackgroundColor3 = Color3.fromRGB(0,170,255)
+Sheriff_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Sheriff_1.BorderSizePixel = 0
+Sheriff_1.Position = UDim2.new(0.349999994, 0,0.5, 0)
+Sheriff_1.Size = UDim2.new(0.200000003, 0,0.899999976, 0)
+
+UICorner_4.Parent = Sheriff_1
+UICorner_4.CornerRadius = UDim.new(0,10)
+
+Icon_2.Name = "Icon"
+Icon_2.Parent = Sheriff_1
+Icon_2.AnchorPoint = Vector2.new(0.5, 0.5)
+Icon_2.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Icon_2.BackgroundTransparency = 1
+Icon_2.BorderColor3 = Color3.fromRGB(0,0,0)
+Icon_2.BorderSizePixel = 0
+Icon_2.Position = UDim2.new(0.5, 0,0.5, 0)
+Icon_2.Size = UDim2.new(0.899999976, 0,0.899999976, 0)
+Icon_2.ScaleType = Enum.ScaleType.Fit
+
+Container_2.Name = "Container"
+Container_2.Parent = Main_1
+Container_2.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Container_2.BackgroundTransparency = 1
+Container_2.BorderColor3 = Color3.fromRGB(0,0,0)
+Container_2.BorderSizePixel = 0
+Container_2.Position = UDim2.new(0.425000012, 0,0.150000006, 0)
+Container_2.Size = UDim2.new(0.550000012, 0,0.824999988, 0)
+
+PlayerUtils_2.Name = "PlayerUtils"
+PlayerUtils_2.Parent = Container_2
+PlayerUtils_2.Active = true
+PlayerUtils_2.BackgroundColor3 = Color3.fromRGB(83,83,83)
+PlayerUtils_2.BorderColor3 = Color3.fromRGB(0,0,0)
+PlayerUtils_2.BorderSizePixel = 0
+PlayerUtils_2.Size = UDim2.new(1, 0,1, 0)
+PlayerUtils_2.ClipsDescendants = true
+PlayerUtils_2.AutomaticCanvasSize = Enum.AutomaticSize.Y
+PlayerUtils_2.BottomImage = "rbxasset://textures/ui/Scroll/scroll-bottom.png"
+PlayerUtils_2.CanvasPosition = Vector2.new(0, 0)
+PlayerUtils_2.CanvasSize = UDim2.new(0, 0,0, 0)
+PlayerUtils_2.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
+PlayerUtils_2.HorizontalScrollBarInset = Enum.ScrollBarInset.None
+PlayerUtils_2.MidImage = "rbxasset://textures/ui/Scroll/scroll-middle.png"
+PlayerUtils_2.ScrollBarImageColor3 = Color3.fromRGB(0,0,0)
+PlayerUtils_2.ScrollBarImageTransparency = 0
+PlayerUtils_2.ScrollBarThickness = 6
+PlayerUtils_2.ScrollingDirection = Enum.ScrollingDirection.XY
+PlayerUtils_2.TopImage = "rbxasset://textures/ui/Scroll/scroll-top.png"
+PlayerUtils_2.VerticalScrollBarInset = Enum.ScrollBarInset.None
+PlayerUtils_2.VerticalScrollBarPosition = Enum.VerticalScrollBarPosition.Right
+PlayerUtils_2.Visible = false
+
+UIListLayout_3.Parent = PlayerUtils_2
+UIListLayout_3.Padding = UDim.new(0,10)
+UIListLayout_3.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_3.SortOrder = Enum.SortOrder.LayoutOrder
+
+UICorner_5.Parent = PlayerUtils_2
+UICorner_5.CornerRadius = UDim.new(0,10)
+
+Speed_1.Name = "Speed"
+Speed_1.Parent = PlayerUtils_2
+Speed_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+Speed_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Speed_1.BorderSizePixel = 0
+Speed_1.Size = UDim2.new(0.899999976, 0,0.150000006, 0)
+
+UICorner_6.Parent = Speed_1
+
+Title_3.Name = "Title"
+Title_3.Parent = Speed_1
+Title_3.AnchorPoint = Vector2.new(0, 0.5)
+Title_3.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_3.BackgroundTransparency = 1
+Title_3.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_3.BorderSizePixel = 0
+Title_3.Position = UDim2.new(0.0250000004, 0,0.5, 0)
+Title_3.Size = UDim2.new(0.400000006, 0,0.75, 0)
+Title_3.Font = Enum.Font.Unknown
+Title_3.Text = "Speed:"
+Title_3.TextColor3 = Color3.fromRGB(255,255,255)
+Title_3.TextScaled = true
+Title_3.TextSize = 14
+Title_3.TextWrapped = true
+
+TextBox_1.Parent = Speed_1
+TextBox_1.Active = true
+TextBox_1.AnchorPoint = Vector2.new(0, 0.5)
+TextBox_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+TextBox_1.BackgroundTransparency = 1
+TextBox_1.BorderColor3 = Color3.fromRGB(0,0,0)
+TextBox_1.BorderSizePixel = 0
+TextBox_1.CursorPosition = -1
+TextBox_1.Position = UDim2.new(0.5, 0,0.5, 0)
+TextBox_1.Size = UDim2.new(0.400000006, 0,0.75, 9)
+TextBox_1.Font = Enum.Font.Unknown
+TextBox_1.PlaceholderColor3 = Color3.fromRGB(178,178,178)
+TextBox_1.PlaceholderText = "Enter a number between 1 and 100."
+TextBox_1.Text = ""
+TextBox_1.TextColor3 = Color3.fromRGB(255,255,255)
+TextBox_1.TextScaled = true
+TextBox_1.TextSize = 14
+TextBox_1.TextWrapped = true
+
+Noclip_1.Name = "Noclip"
+Noclip_1.Parent = PlayerUtils_2
+Noclip_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+Noclip_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Noclip_1.BorderSizePixel = 0
+Noclip_1.LayoutOrder = 1
+Noclip_1.Size = UDim2.new(0.899999976, 0,0.150000006, 0)
+
+UICorner_7.Parent = Noclip_1
+
+Title_4.Name = "Title"
+Title_4.Parent = Noclip_1
+Title_4.AnchorPoint = Vector2.new(0, 0.5)
+Title_4.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_4.BackgroundTransparency = 1
+Title_4.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_4.BorderSizePixel = 0
+Title_4.Position = UDim2.new(0.0250000004, 0,0.5, 0)
+Title_4.Size = UDim2.new(0.400000006, 0,0.75, 0)
+Title_4.Font = Enum.Font.Unknown
+Title_4.Text = "Noclip:"
+Title_4.TextColor3 = Color3.fromRGB(255,255,255)
+Title_4.TextScaled = true
+Title_4.TextSize = 14
+Title_4.TextWrapped = true
+
+Button_1.Name = "Button"
+Button_1.Parent = Noclip_1
+Button_1.Active = true
+Button_1.AnchorPoint = Vector2.new(0, 0.5)
+Button_1.BackgroundColor3 = Color3.fromRGB(232,70,70)
+Button_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Button_1.BorderSizePixel = 0
+Button_1.Position = UDim2.new(0.592999995, 0,0.5, 0)
+Button_1.Size = UDim2.new(0.174999997, 0,0.699999988, 0)
+Button_1.Font = Enum.Font.SourceSans
+Button_1.Text = ""
+Button_1.TextSize = 14
+
+UICorner_8.Parent = Button_1
+UICorner_8.CornerRadius = UDim.new(0,10)
+
+Fly_1.Name = "Fly"
+Fly_1.Parent = PlayerUtils_2
+Fly_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+Fly_1.BorderColor3 = Color3.fromRGB(0,0,0)
+Fly_1.BorderSizePixel = 0
+Fly_1.LayoutOrder = 2
+Fly_1.Size = UDim2.new(0.899999976, 0,0.150000006, 0)
+
+UICorner_9.Parent = Fly_1
+
+Title_5.Name = "Title"
+Title_5.Parent = Fly_1
+Title_5.AnchorPoint = Vector2.new(0, 0.5)
+Title_5.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_5.BackgroundTransparency = 1
+Title_5.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_5.BorderSizePixel = 0
+Title_5.Position = UDim2.new(0.0250000004, 0,0.5, 0)
+Title_5.Size = UDim2.new(0.400000006, 0,0.75, 0)
+Title_5.Font = Enum.Font.Unknown
+Title_5.Text = "Fly:"
+Title_5.TextColor3 = Color3.fromRGB(255,255,255)
+Title_5.TextScaled = true
+Title_5.TextSize = 14
+Title_5.TextWrapped = true
+
+Button_2.Name = "Button"
+Button_2.Parent = Fly_1
+Button_2.Active = true
+Button_2.AnchorPoint = Vector2.new(0, 0.5)
+Button_2.BackgroundColor3 = Color3.fromRGB(232,70,70)
+Button_2.BorderColor3 = Color3.fromRGB(0,0,0)
+Button_2.BorderSizePixel = 0
+Button_2.Position = UDim2.new(0.592999995, 0,0.5, 0)
+Button_2.Size = UDim2.new(0.174999997, 0,0.699999988, 0)
+Button_2.Font = Enum.Font.SourceSans
+Button_2.Text = ""
+Button_2.TextSize = 14
+
+UICorner_10.Parent = Button_2
+UICorner_10.CornerRadius = UDim.new(0,10)
+
+FlySpeed_1.Name = "FlySpeed"
+FlySpeed_1.Parent = PlayerUtils_2
+FlySpeed_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+FlySpeed_1.BorderColor3 = Color3.fromRGB(0,0,0)
+FlySpeed_1.BorderSizePixel = 0
+FlySpeed_1.Size = UDim2.new(0.899999976, 0,0.150000006, 0)
+FlySpeed_1.LayoutOrder = 3
+
+UICorner_11.Parent = FlySpeed_1
+
+Title_6.Name = "Title"
+Title_6.Parent = FlySpeed_1
+Title_6.AnchorPoint = Vector2.new(0, 0.5)
+Title_6.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_6.BackgroundTransparency = 1
+Title_6.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_6.BorderSizePixel = 0
+Title_6.Position = UDim2.new(0.0250000004, 0,0.5, 0)
+Title_6.Size = UDim2.new(0.400000006, 0,0.75, 0)
+Title_6.Font = Enum.Font.Unknown
+Title_6.Text = "Fly Speed:"
+Title_6.TextColor3 = Color3.fromRGB(255,255,255)
+Title_6.TextScaled = true
+Title_6.TextSize = 14
+Title_6.TextWrapped = true
+
+TextBox_2.Parent = FlySpeed_1
+TextBox_2.Active = true
+TextBox_2.AnchorPoint = Vector2.new(0, 0.5)
+TextBox_2.BackgroundColor3 = Color3.fromRGB(255,255,255)
+TextBox_2.BackgroundTransparency = 1
+TextBox_2.BorderColor3 = Color3.fromRGB(0,0,0)
+TextBox_2.BorderSizePixel = 0
+TextBox_2.CursorPosition = -1
+TextBox_2.Position = UDim2.new(0.5, 0,0.5, 0)
+TextBox_2.Size = UDim2.new(0.400000006, 0,0.75, 9)
+TextBox_2.Font = Enum.Font.Unknown
+TextBox_2.PlaceholderColor3 = Color3.fromRGB(178,178,178)
+TextBox_2.PlaceholderText = "Enter a number between 1 and 300."
+TextBox_2.Text = ""
+TextBox_2.TextColor3 = Color3.fromRGB(255,255,255)
+TextBox_2.TextScaled = true
+TextBox_2.TextSize = 14
+TextBox_2.TextWrapped = true
+
+--SettingsContainer
+
+Settings_2.Name = "PlayerUtils"
+Settings_2.Parent = Container_2
+Settings_2.Active = true
+Settings_2.BackgroundColor3 = Color3.fromRGB(83,83,83)
+Settings_2.BorderColor3 = Color3.fromRGB(0,0,0)
+Settings_2.BorderSizePixel = 0
+Settings_2.Size = UDim2.new(1, 0,1, 0)
+Settings_2.ClipsDescendants = true
+Settings_2.AutomaticCanvasSize = Enum.AutomaticSize.Y
+Settings_2.BottomImage = "rbxasset://textures/ui/Scroll/scroll-bottom.png"
+Settings_2.CanvasPosition = Vector2.new(0, 0)
+Settings_2.CanvasSize = UDim2.new(0, 0,0, 0)
+Settings_2.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
+Settings_2.HorizontalScrollBarInset = Enum.ScrollBarInset.None
+Settings_2.MidImage = "rbxasset://textures/ui/Scroll/scroll-middle.png"
+Settings_2.ScrollBarImageColor3 = Color3.fromRGB(0,0,0)
+Settings_2.ScrollBarImageTransparency = 0
+Settings_2.ScrollBarThickness = 6
+Settings_2.ScrollingDirection = Enum.ScrollingDirection.XY
+Settings_2.TopImage = "rbxasset://textures/ui/Scroll/scroll-top.png"
+Settings_2.VerticalScrollBarInset = Enum.ScrollBarInset.None
+Settings_2.VerticalScrollBarPosition = Enum.VerticalScrollBarPosition.Right
+Settings_2.Visible = false
+
+UIListLayout_4.Parent = Settings_2
+UIListLayout_4.Padding = UDim.new(0,10)
+UIListLayout_4.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_4.SortOrder = Enum.SortOrder.LayoutOrder
+
+UICorner_13.Parent = Settings_2
+UICorner_13.CornerRadius = UDim.new(0,10)
+
+UIPadding_3.Parent = Settings_2
+
+TextLabel_1.Name = "Title"
+TextLabel_1.Parent = Settings_2
+TextLabel_1.AnchorPoint = Vector2.new(0, 0.5)
+TextLabel_1.BackgroundColor3 = Color3.fromRGB(255,255,255)
+TextLabel_1.BackgroundTransparency = 0.3
+TextLabel_1.BackgroundColor3 = Color3.fromRGB(27, 27, 27)
+TextLabel_1.BorderColor3 = Color3.fromRGB(0,0,0)
+TextLabel_1.BorderSizePixel = 0
+TextLabel_1.Position = UDim2.new(0.0250000004, 0,0.5, 0)
+TextLabel_1.Size = UDim2.new(1, 0, 1, 0)
+TextLabel_1.Font = Enum.Font.Unknown
+TextLabel_1.Text = "COMING SOON"
+TextLabel_1.TextColor3 = Color3.fromRGB(255,255,255)
+TextLabel_1.TextScaled = true
+TextLabel_1.TextSize = 14
+TextLabel_1.TextWrapped = true
+
+ESP_2.Name = "PlayerUtils"
+ESP_2.Parent = Container_2
+ESP_2.Active = true
+ESP_2.BackgroundColor3 = Color3.fromRGB(83,83,83)
+ESP_2.BorderColor3 = Color3.fromRGB(0,0,0)
+ESP_2.BorderSizePixel = 0
+ESP_2.Size = UDim2.new(1, 0,1, 0)
+ESP_2.ClipsDescendants = true
+ESP_2.AutomaticCanvasSize = Enum.AutomaticSize.Y
+ESP_2.BottomImage = "rbxasset://textures/ui/Scroll/scroll-bottom.png"
+ESP_2.CanvasPosition = Vector2.new(0, 0)
+ESP_2.CanvasSize = UDim2.new(0, 0,0, 0)
+ESP_2.ElasticBehavior = Enum.ElasticBehavior.WhenScrollable
+ESP_2.HorizontalScrollBarInset = Enum.ScrollBarInset.None
+ESP_2.MidImage = "rbxasset://textures/ui/Scroll/scroll-middle.png"
+ESP_2.ScrollBarImageColor3 = Color3.fromRGB(0,0,0)
+ESP_2.ScrollBarImageTransparency = 0
+ESP_2.ScrollBarThickness = 6
+ESP_2.ScrollingDirection = Enum.ScrollingDirection.XY
+ESP_2.TopImage = "rbxasset://textures/ui/Scroll/scroll-top.png"
+ESP_2.VerticalScrollBarInset = Enum.ScrollBarInset.None
+ESP_2.VerticalScrollBarPosition = Enum.VerticalScrollBarPosition.Right
+ESP_2.Visible = false
+
+UIListLayout_5.Parent = ESP_2
+UIListLayout_5.Padding = UDim.new(0,10)
+UIListLayout_5.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_5.SortOrder = Enum.SortOrder.LayoutOrder
+
+UICorner_15.Parent = ESP_2
+UICorner_15.CornerRadius = UDim.new(0,10)
+
+UIPadding_4.Parent = ESP_2
+
+InnocentsESP_1.Name = "InnocentESP"
+InnocentsESP_1.Parent = ESP_2
+InnocentsESP_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+InnocentsESP_1.BorderColor3 = Color3.fromRGB(0,0,0)
+InnocentsESP_1.BorderSizePixel = 0
+InnocentsESP_1.LayoutOrder = 0
+InnocentsESP_1.Size = UDim2.new(0.899999976, 0,0.150000006, 0)
+
+local Combat_2 = Instance.new("ScrollingFrame")
+local UICorner_Combat2 = Instance.new("UICorner")
+local UIPadding_Combat2 = Instance.new("UIPadding")
+local UIListLayout_Combat2 = Instance.new("UIListLayout")
+
+Combat_2.Name = "Combat"
+Combat_2.Parent = Container_2
+Combat_2.Active = true
+Combat_2.BackgroundColor3 = Color3.fromRGB(83, 83, 83)
+Combat_2.BorderSizePixel = 0
+Combat_2.Size = UDim2.new(1, 0, 1, 0)
+Combat_2.ScrollBarThickness = 6
+Combat_2.Visible = false
+Combat_2.AutomaticCanvasSize = Enum.AutomaticSize.Y
+
+UICorner_Combat2.Parent = Combat_2
+UICorner_Combat2.CornerRadius = UDim.new(0, 10)
+
+UIListLayout_Combat2.Parent = Combat_2
+UIListLayout_Combat2.Padding = UDim.new(0, 10)
+UIListLayout_Combat2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_Combat2.SortOrder = Enum.SortOrder.LayoutOrder
+
+UIPadding_Combat2.Parent = Combat_2
+UIPadding_Combat2.PaddingBottom = UDim.new(0, 10)
+UIPadding_Combat2.PaddingTop = UDim.new(0, 10)
+
+UICorner_16.Parent = InnocentsESP_1
+
+Title_9.Name = "Title"
+Title_9.Parent = InnocentsESP_1
+Title_9.AnchorPoint = Vector2.new(0, 0.5)
+Title_9.BackgroundColor3 = Color3.fromRGB(255,255,255)
+Title_9.BackgroundTransparency = 1
+Title_9.BorderColor3 = Color3.fromRGB(0,0,0)
+Title_9.BorderSizePixel = 0
+Title_9.Position = UDim2.new(0.0250000004, 0,0.5, 0)
+Title_9.Size = UDim2.new(0.400000006, 0,0.75, 0)
+Title_9.Font = Enum.Font.Unknown
+Title_9.Text = "ESP Innocent:"
+Title_9.TextColor3 = Color3.fromRGB(255,255,255)
+Title_9.TextScaled = true
+Title_9.TextSize = 14
+Title_9.TextWrapped = true
+
+Button_3.Name = "Button"
+Button_3.Parent = InnocentsESP_1
+Button_3.Active = true
+Button_3.AnchorPoint = Vector2.new(0, 0.5)
+Button_3.BackgroundColor3 = Color3.fromRGB(232,70,70)
+Button_3.BorderColor3 = Color3.fromRGB(0,0,0)
+Button_3.BorderSizePixel = 0
+Button_3.Position = UDim2.new(0.592999995, 0,0.5, 0)
+Button_3.Size = UDim2.new(0.174999997, 0,0.699999988, 0)
+Button_3.Font = Enum.Font.SourceSans
+Button_3.Text = ""
+Button_3.TextSize = 14
+
+UICorner_17.Parent = Button_3
+UICorner_17.CornerRadius = UDim.new(0,10)
+
+-- FARM SAYFASI (Sağ Panel)
+local Farm_2 = Instance.new("ScrollingFrame")
+local UICorner_Farm2 = Instance.new("UICorner")
+local UIPadding_Farm2 = Instance.new("UIPadding")
+local UIListLayout_Farm2 = Instance.new("UIListLayout")
+
+Farm_2.Name = "Farm"
+Farm_2.Parent = Container_2
+Farm_2.Active = true
+Farm_2.BackgroundColor3 = Color3.fromRGB(83, 83, 83)
+Farm_2.BorderSizePixel = 0
+Farm_2.Size = UDim2.new(1, 0, 1, 0)
+Farm_2.ScrollBarThickness = 6
+Farm_2.Visible = false -- Başlangıçta gizli
+Farm_2.AutomaticCanvasSize = Enum.AutomaticSize.Y
+
+UICorner_Farm2.Parent = Farm_2
+UICorner_Farm2.CornerRadius = UDim.new(0, 10)
+
+UIListLayout_Farm2.Parent = Farm_2
+UIListLayout_Farm2.Padding = UDim.new(0, 10)
+UIListLayout_Farm2.HorizontalAlignment = Enum.HorizontalAlignment.Center
+UIListLayout_Farm2.SortOrder = Enum.SortOrder.LayoutOrder
+
+UIPadding_Farm2.Parent = Farm_2
+UIPadding_Farm2.PaddingBottom = UDim.new(0, 10)
+UIPadding_Farm2.PaddingTop = UDim.new(0, 10)
+
+local MurdererESP_1 = InnocentsESP_1:Clone()
+MurdererESP_1.LayoutOrder = 2
+MurdererESP_1.Name = "MurdererESP"
+MurdererESP_1.Parent = ESP_2
+MurdererESP_1.Title.Text = "ESP Murderer:"
+local Button_Murderer = MurdererESP_1.Button
+local Value_Murderer = Instance.new("BoolValue", Button_Murderer)
+
+local SheriffESP_1 = InnocentsESP_1:Clone()
+SheriffESP_1.LayoutOrder = 1
+SheriffESP_1.Name = "SheriffESP"
+SheriffESP_1.Parent = ESP_2
+SheriffESP_1.Title.Text = "ESP Sheriff:"
+local Button_Sheriff = SheriffESP_1.Button
+local Value_Sheriff = Instance.new("BoolValue", Button_Sheriff)
+
+local NameESP_1 = InnocentsESP_1:Clone()
+NameESP_1.LayoutOrder = 3
+NameESP_1.Name = "NameESP"
+NameESP_1.Parent = ESP_2
+NameESP_1.Title.Text = "Show Names:"
+local Button_Names = NameESP_1.Button
+local Value_Names = Instance.new("BoolValue", Button_Names)
+
+local DistanceESP_1 = InnocentsESP_1:Clone()
+DistanceESP_1.LayoutOrder = 4
+DistanceESP_1.Name = "DistanceESP"
+DistanceESP_1.Parent = ESP_2
+DistanceESP_1.Title.Text = "Show Distance:"
+local Button_Distance = DistanceESP_1.Button
+local Value_Distance = Instance.new("BoolValue", Button_Distance)
+
+local GunESP_1 = InnocentsESP_1:Clone()
+GunESP_1.LayoutOrder = 5
+GunESP_1.Name = "GunESP"
+GunESP_1.Parent = ESP_2
+GunESP_1.Title.Text = "ESP Gun Drop:"
+local Button_GunESP = GunESP_1.Button
+local Value_GunESP = Instance.new("BoolValue", Button_GunESP)
+
+local Teleport_1 = Instance.new("Frame")
+local UICorner_Tele = Instance.new("UICorner")
+local Title_Tele = Instance.new("TextLabel")
+local TextBox_Tele = Instance.new("TextBox")
+
+Teleport_1.Name = "Teleport"
+Teleport_1.Parent = PlayerUtils_2
+Teleport_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+Teleport_1.Size = UDim2.new(0.899999976, 0, 0.150000006, 0)
+Teleport_1.LayoutOrder = 4
+UICorner_Tele.Parent = Teleport_1
+
+Title_Tele.Name = "Title"
+Title_Tele.Parent = Teleport_1
+Title_Tele.AnchorPoint = Vector2.new(0, 0.5)
+Title_Tele.BackgroundTransparency = 1
+Title_Tele.Position = UDim2.new(0.025, 0, 0.5, 0)
+Title_Tele.Size = UDim2.new(0.4, 0, 0.75, 0)
+Title_Tele.Font = Enum.Font.Unknown
+Title_Tele.Text = "TP to Player:"
+Title_Tele.TextColor3 = Color3.fromRGB(255,255,255)
+Title_Tele.TextScaled = true
+
+TextBox_Tele.Parent = Teleport_1
+TextBox_Tele.AnchorPoint = Vector2.new(0, 0.5)
+TextBox_Tele.BackgroundTransparency = 1
+TextBox_Tele.Position = UDim2.new(0.5, 0, 0.5, 0)
+TextBox_Tele.Size = UDim2.new(0.4, 0, 0.75, 0)
+TextBox_Tele.Font = Enum.Font.Unknown
+TextBox_Tele.PlaceholderText = "Enter Name..."
+TextBox_Tele.Text = ""
+TextBox_Tele.TextColor3 = Color3.fromRGB(255,255,255)
+TextBox_Tele.TextScaled = true
+
+local MurdererTP_Frame = Teleport_1:Clone()
+MurdererTP_Frame.Name = "MurdererTP"
+MurdererTP_Frame.Parent = PlayerUtils_2
+MurdererTP_Frame.LayoutOrder = 5
+MurdererTP_Frame.Title.Text = "TP to Murderer:"
+MurdererTP_Frame.Title.TextColor3 = Color3.fromRGB(232, 70, 70)
+MurdererTP_Frame:FindFirstChild("TextBox"):Destroy()
+
+local Button_MTP = Instance.new("TextButton", MurdererTP_Frame)
+Button_MTP.Name = "Button"
+Button_MTP.Size = UDim2.new(0.4, 0, 0.7, 0)
+Button_MTP.Position = UDim2.new(0.5, 0, 0.5, 0)
+Button_MTP.AnchorPoint = Vector2.new(0, 0.5)
+Button_MTP.BackgroundColor3 = Color3.fromRGB(232, 70, 70)
+Button_MTP.Text = "Teleport"
+Button_MTP.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button_MTP.Font = Enum.Font.Unknown
+Button_MTP.TextScaled = true
+Instance.new("UICorner", Button_MTP).CornerRadius = UDim.new(0, 8)
+
+
+local SheriffTP_Frame = Teleport_1:Clone()
+SheriffTP_Frame.Name = "SheriffTP"
+SheriffTP_Frame.Parent = PlayerUtils_2
+SheriffTP_Frame.LayoutOrder = 6
+SheriffTP_Frame.Title.Text = "TP to Sheriff:"
+SheriffTP_Frame.Title.TextColor3 = Color3.fromRGB(0, 170, 255)
+SheriffTP_Frame:FindFirstChild("TextBox"):Destroy()
+
+local Button_STP = Instance.new("TextButton", SheriffTP_Frame)
+Button_STP.Name = "Button"
+Button_STP.Size = UDim2.new(0.4, 0, 0.7, 0)
+Button_STP.Position = UDim2.new(0.5, 0, 0.5, 0)
+Button_STP.AnchorPoint = Vector2.new(0, 0.5)
+Button_STP.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
+Button_STP.Text = "Teleport"
+Button_STP.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button_STP.Font = Enum.Font.Unknown
+Button_STP.TextScaled = true
+Instance.new("UICorner", Button_STP).CornerRadius = UDim.new(0, 8)
+
+local AutoGun_1 = Instance.new("Frame")
+local UICorner_Gun = Instance.new("UICorner")
+local Title_Gun = Instance.new("TextLabel")
+local Button_Gun = Instance.new("TextButton")
+local Value_Gun = Instance.new("BoolValue")
+
+AutoGun_1.Name = "AutoGun"
+AutoGun_1.Parent = Combat_2
+AutoGun_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+AutoGun_1.Size = UDim2.new(0.899, 0, 0.15, 0)
+AutoGun_1.LayoutOrder = 1
+
+UICorner_Gun.Parent = AutoGun_1
+
+Title_Gun.Name = "Title"
+Title_Gun.Parent = AutoGun_1
+Title_Gun.AnchorPoint = Vector2.new(0, 0.5)
+Title_Gun.BackgroundTransparency = 1
+Title_Gun.Position = UDim2.new(0.025, 0, 0.5, 0)
+Title_Gun.Size = UDim2.new(0.4, 0, 0.75, 0)
+Title_Gun.Font = Enum.Font.Unknown
+Title_Gun.Text = "Auto Grab Gun:"
+Title_Gun.TextColor3 = Color3.fromRGB(255,255,255)
+Title_Gun.TextScaled = true
+
+Button_Gun.Name = "Button"
+Button_Gun.Parent = AutoGun_1
+Button_Gun.AnchorPoint = Vector2.new(0, 0.5)
+Button_Gun.BackgroundColor3 = Color3.fromRGB(232,70,70)
+Button_Gun.Position = UDim2.new(0.593, 0, 0.5, 0)
+Button_Gun.Size = UDim2.new(0.175, 0, 0.7, 0)
+Button_Gun.Text = ""
+Value_Gun.Parent = Button_Gun
+
+Instance.new("UICorner", Button_Gun).CornerRadius = UDim.new(0,10)
+
+local AutoCoin_1 = Instance.new("Frame")
+local UICorner_Coin = Instance.new("UICorner")
+local Title_Coin = Instance.new("TextLabel")
+local Button_Coin = Instance.new("TextButton")
+local Value_Coin = Instance.new("BoolValue")
+
+AutoCoin_1.Name = "AutoCoin"
+AutoCoin_1.Parent = Farm_2 -- Diğer butonun olduğu yere ekler
+AutoCoin_1.BackgroundColor3 = Color3.fromRGB(122,122,122)
+AutoCoin_1.Size = UDim2.new(0.899, 0, 0.15, 0)
+AutoCoin_1.LayoutOrder = 2 -- AutoGun'ın altına gelmesi için
+
+UICorner_Coin.Parent = AutoCoin_1
+
+Title_Coin.Name = "Title"
+Title_Coin.Parent = AutoCoin_1
+Title_Coin.AnchorPoint = Vector2.new(0, 0.5)
+Title_Coin.BackgroundTransparency = 1
+Title_Coin.Position = UDim2.new(0.025, 0, 0.5, 0)
+Title_Coin.Size = UDim2.new(0.45, 0, 0.75, 0)
+Title_Coin.Font = Enum.Font.Unknown
+Title_Coin.Text = "Auto Coin Farm:"
+Title_Coin.TextColor3 = Color3.fromRGB(255,255,255)
+Title_Coin.TextScaled = true
+
+Button_Coin.Name = "Button"
+Button_Coin.Parent = AutoCoin_1
+Button_Coin.AnchorPoint = Vector2.new(0, 0.5)
+Button_Coin.BackgroundColor3 = Color3.fromRGB(232,70,70) -- Başlangıçta kırmızı
+Button_Coin.Position = UDim2.new(0.593, 0, 0.5, 0)
+Button_Coin.Size = UDim2.new(0.175, 0, 0.7, 0)
+Button_Coin.Text = ""
+
+Value_Coin.Name = "Enabled"
+Value_Coin.Parent = Button_Coin
+Value_Coin.Value = false
+
+Instance.new("UICorner", Button_Coin).CornerRadius = UDim.new(0,10)
+
+local SilentAim_1 = AutoGun_1:Clone()
+SilentAim_1.Name = "SilentAim"
+SilentAim_1.Parent = Combat_2
+SilentAim_1.LayoutOrder = 2
+SilentAim_1.Title.Text = "Silent Aim (Sheriff):"
+local Button_Silent = SilentAim_1.Button
+local Value_Silent = SilentAim_1.Button.Value
+
+local isReduced = false
+local coinFarming = false
+local farmSpeed = 0.5
+
+local SteppedConnection
+local bv, bg
+local flySpeed = 50
+local walkSpeed = 16
+
+_G.ScriptRunning = true
+
+local coins = {}
+
+local NoclipParts = {}
+local Panels: { [string]: ScrollingFrame } = {
+	["PlayerUtils"] = PlayerUtils_2,
+	["Settings"] = Settings_2,
+	["ESP"] = ESP_2,
+	["Combat"] = Combat_2,
+	["Farm"] = Farm_2,
+}
+local MenuButtons: { [string]: GuiButton } = {
+	["PlayerUtils"] = PlayerUtils_1,
+	["Settings"] = Settings_1,
+	["ESP"] = ESP_1,
+	["Combat"] = Combat_1,
+	["Farm"] = Farm_1,
+}
+
+local function GetPlayerRole(p)
+	local char = p.Character
+	local backpack = p:FindFirstChild("Backpack")
+
+	if (char and char:FindFirstChild("Knife")) or (backpack and backpack:FindFirstChild("Knife")) then
+		return "Murderer"
+	elseif (char and char:FindFirstChild("Gun")) or (backpack and backpack:FindFirstChild("Gun")) then
+		return "Sheriff"
+	else
+		return "Innocent"
+	end
+end
+
+local function getMurdererTarget()
+	for _, p in pairs(game.Players:GetPlayers()) do
+		if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+			
+			if GetPlayerRole(p) == "Murderer" and p.Character:FindFirstChild("Humanoid") and p.Character.Humanoid.Health > 0 then
+				return p.Character.PrimaryPart
+			end
+		end
+	end
+	return nil
+end
+
+local dragging, dragInput, dragStart, startPos
+
+local function SetButtonColor(GuiButton:TextButton)
+	for _, button in pairs(MenuButtons) do
+		button.BackgroundColor3 = Color3.fromRGB(61, 61, 61)
+	end
+
+	GuiButton.BackgroundColor3 = Color3.fromRGB(83, 83, 83)
+end
+
+local function HideAllPanels()
+	for _, panel in pairs(Panels) do
+		panel.Visible = false
+	end
+end
+
+local function ShowPanel(panelName)
+	HideAllPanels()
+	if Panels[panelName] then
+		Panels[panelName].Visible = true
+	end
+end
+
+local function update(input)
+	local delta = input.Position - dragStart
+	Main_1.Position = UDim2.new(
+		startPos.X.Scale, 
+		startPos.X.Offset + delta.X, 
+		startPos.Y.Scale, 
+		startPos.Y.Offset + delta.Y
+	)
+end
+
+local function ToggleButtonsColor(state, button)
+	if state then
+		button.BackgroundColor3 = Color3.fromRGB(61, 218, 66)
+	else
+		button.BackgroundColor3 = Color3.fromRGB(232, 70, 70)
+	end
+end
+
+local function ToggleNoclip(state, button)
+	ToggleButtonsColor(state, button)
+
+	if not state then	
+		if Player.Character then
+			for _, part in ipairs(NoclipParts) do
+				part.CanCollide = true
+			end
+			NoclipParts = {}
+		end
+	end
+end
+
+local function CreateESP(targetPlayer: Player)
+	local char = targetPlayer.Character or targetPlayer.CharacterAdded:Wait()
+
+	if char:FindFirstChild("Highlight") then
+		char.Highlight:Destroy()
+	end
+
+	local highlight = Instance.new("Highlight", char)
+	highlight.Name = "Highlight"
+	highlight.FillTransparency = 0.5
+	highlight.OutlineTransparency = 0
+
+	highlight.FillColor = Color3.fromRGB(61, 218, 66)
+	highlight.OutlineColor = Color3.fromRGB(255, 255, 255)
+
+	highlight.Enabled = true
+end
+
+local droppedGunPart = nil
+local isEspClean = true
+
+local function observeDroppedGun(object)
+	if object.Name == "GunDrop" and object:IsA("BasePart") then
+		task.wait(0.1) 
+		droppedGunPart = object
+		isEspClean = false
+		print("Gun dropped at: " .. tostring(object.Parent))
+	end
+end
+
+for _, item in pairs(workspace:GetDescendants()) do
+	if item.Name == "GunDrop" and item:IsA("BasePart") then
+		droppedGunPart = item
+		isEspClean = false
+		break
+	end
+end
+
+Button_1.Activated:Connect(function()
+	Value_1.Value = not Value_1.Value
+	ToggleNoclip(Value_1.Value, Button_1)
+end)
+
+Button_2.Activated:Connect(function()
+	Value_2.Value = not Value_2.Value
+	ToggleButtonsColor(Value_2.Value, Button_2)
+end)
+
+Button_3.Activated:Connect(function()
+	Value_3.Value = not Value_3.Value
+	ToggleButtonsColor(Value_3.Value, Button_3)
+end)
+
+Button_Murderer.Activated:Connect(function()
+	Value_Murderer.Value = not Value_Murderer.Value
+	ToggleButtonsColor(Value_Murderer.Value, Button_Murderer)
+end)
+
+Button_Sheriff.Activated:Connect(function()
+	Value_Sheriff.Value = not Value_Sheriff.Value
+	ToggleButtonsColor(Value_Sheriff.Value, Button_Sheriff)
+end)
+
+Button_Names.Activated:Connect(function()
+	Value_Names.Value = not Value_Names.Value
+	ToggleButtonsColor(Value_Names.Value, Button_Names)
+end)
+
+Button_Distance.Activated:Connect(function()
+	Value_Distance.Value = not Value_Distance.Value
+	ToggleButtonsColor(Value_Distance.Value, Button_Distance)
+end)
+
+Button_GunESP.Activated:Connect(function()
+	Value_GunESP.Value = not Value_GunESP.Value
+	ToggleButtonsColor(Value_GunESP.Value, Button_GunESP)
+end)
+
+Button_Gun.Activated:Connect(function()
+	Value_Gun.Value = not Value_Gun.Value
+	ToggleButtonsColor(Value_Gun.Value, Button_Gun)
+end)
+
+Button_Coin.Activated:Connect(function()
+	Value_Coin.Value = not Value_Coin.Value
+	ToggleButtonsColor(Value_Coin.Value, Button_Coin)
+end)
+
+Button_MTP.Activated:Connect(function()
+	for _, p in pairs(Players:GetPlayers()) do
+		if p ~= Player and GetPlayerRole(p) == "Murderer" then
+			if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+				Player.Character.HumanoidRootPart.CFrame = p.Character.HumanoidRootPart.CFrame * CFrame.new(0, 3, 0)
+				Button_MTP.Text = "Arrived!"
+				wait(1)
+				Button_MTP.Text = "Teleport"
+				return
+			end
+		end
+	end
+	Button_MTP.Text = "Not Found!"
+	wait(1)
+	Button_MTP.Text = "Teleport"
+end)
+
+Button_STP.Activated:Connect(function()
+	for _, p in pairs(Players:GetPlayers()) do
+		if p ~= Player and GetPlayerRole(p) == "Sheriff" then
+			if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+				Player.Character.HumanoidRootPart.CFrame = p.Character.HumanoidRootPart.CFrame * CFrame.new(0, 3, 0)
+				Button_STP.Text = "Arrived!"
+				wait(1)
+				Button_STP.Text = "Teleport"
+				return
+			end
+		end
+	end
+	Button_STP.Text = "Not Found!"
+	wait(1)
+	Button_STP.Text = "Teleport"
+end)
+
+Main_1.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+		dragging = true
+		dragStart = input.Position
+		startPos = Main_1.Position
+
+		input.Changed:Connect(function()
+			if input.UserInputState == Enum.UserInputState.End then
+				dragging = false
+			end
+		end)
+	end
+end)
+
+Main_1.InputChanged:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
+		dragInput = input
+	end
+end)
+
+UserInputService.InputChanged:Connect(function(input)
+	if input == dragInput and dragging then
+		update(input)
+	end
+end)
+
+TextBox_1.FocusLost:Connect(function()
+	local speed = tonumber(TextBox_1.Text)
+	if speed then
+
+		if speed > 100 then
+			speed = 100
+		elseif speed < 1 then
+			speed = 1
+		end
+
+		TextBox_1.Text = speed
+		Player.Character.Humanoid.WalkSpeed = speed
+	end
+end)
+
+TextBox_2.FocusLost:Connect(function()
+	local speed = tonumber(TextBox_2.Text)
+	if speed then
+		flySpeed = math.clamp(speed, 1, 300)
+		TextBox_2.Text = flySpeed
+	else
+		TextBox_2.Text = flySpeed
+	end
+end)
+
+TextBox_Tele.FocusLost:Connect(function(enterPressed)
+	if enterPressed then
+		local targetName = string.lower(TextBox_Tele.Text)
+		local targetPlayer = nil
+
+		for _, p in pairs(Players:GetPlayers()) do
+			if string.find(string.lower(p.Name), targetName) or string.find(string.lower(p.DisplayName), targetName) then
+				targetPlayer = p
+				break
+			end
+		end
+
+		if targetPlayer and targetPlayer.Character and targetPlayer.Character:FindFirstChild("HumanoidRootPart") then
+			Player.Character.HumanoidRootPart.CFrame = targetPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0, 3, 0)
+			TextBox_Tele.Text = "Teleported!"
+			wait(1)
+			TextBox_Tele.Text = ""
+		else
+			TextBox_Tele.Text = "Player Not Found!"
+			wait(1)
+			TextBox_Tele.Text = ""
+		end
+	end
+end)
+
+PlayerUtils_1.Activated:Connect(function()
+	ShowPanel("PlayerUtils")
+	SetButtonColor(PlayerUtils_1)
+end)
+
+Settings_1.Activated:Connect(function()
+	ShowPanel("Settings")
+	SetButtonColor(Settings_1)
+end)
+
+ESP_1.Activated:Connect(function()
+	ShowPanel("ESP")
+	SetButtonColor(ESP_1)
+end)
+
+Combat_1.Activated:Connect(function()
+	ShowPanel("Combat")
+	SetButtonColor(Combat_1)
+end)
+
+Farm_1.Activated:Connect(function()
+	ShowPanel("Farm")
+	SetButtonColor(Farm_1)
+end)
+
+Button_Silent.Activated:Connect(function()
+	Value_Silent.Value = not Value_Silent.Value
+	ToggleButtonsColor(Value_Silent.Value, Button_Silent)
+end)
+
+local function FullCleanup()
+	_G.ScriptRunning = false
+	print("Full cleanup initiated...")
+
+	pcall(function()
+		if Player.Character and Player.Character:FindFirstChild("Humanoid") then
+			Player.Character.Humanoid.WalkSpeed = 16
+			Player.Character.Humanoid.JumpPower = 50
+
+			local root = Player.Character:FindFirstChild("HumanoidRootPart")
+			if root then
+				for _, obj in pairs(root:GetChildren()) do
+					if obj:IsA("BodyVelocity") or obj:IsA("BodyGyro") or obj.Name:find("Velocity") then
+						obj:Destroy()
+					end
+				end
+			end
+		end
+	end)
+
+	local function clearVisuals(parent)
+		for _, obj in pairs(parent:GetDescendants()) do
+			if obj.Name == "PlayerTag" or obj.Name == "Highlight" or obj.Name == "GunTag" or obj.Name == "GunHighlight" then
+				obj:Destroy()
+			elseif obj:IsA("BillboardGui") or obj:IsA("Highlight") then
+				obj:Destroy()
+			end
+		end
+	end
+
+	for _, p in pairs(Players:GetPlayers()) do
+		if p.Character then
+			clearVisuals(p.Character)
+		end
+	end
+
+	clearVisuals(workspace)
+
+	droppedGunPart = nil
+	isEspClean = true
+
+	print("All character names and ESP effects have been cleared.")
+end
+
+Exit_1.Activated:Connect(function()
+	Value_1.Value = false
+	Value_2.Value = false
+	Value_3.Value = false
+	Value_Gun.Value = false
+	Value_Sheriff.Value = false
+	Value_Murderer.Value = false
+	Value_Names.Value = false
+	Value_Distance.Value = false
+	Value_GunESP.Value = false
+	Value_Silent.Value = false
+	
+	FullCleanup()
+
+	task.wait(0.1)
+	ScriptGui:Destroy()
+end)
+
+Reduce_1.Activated:Connect(function()
+	isReduced = not isReduced
+
+	if isReduced then
+		Menu_1.Visible = false
+		Container_2.Visible = false
+
+		Main_1.BackgroundTransparency = 1
+		Reduce_1.Text = "+"
+	else
+		Main_1.BackgroundTransparency = 0
+		Reduce_1.Text = "-"
+
+		Menu_1.Visible = true
+		Container_2.Visible = true
+	end
+end)
+
+local function CreateTag(char)
+	local head = char:WaitForChild("Head", 5)
+	if not head then return end
+
+	local billboard = head:FindFirstChild("ESPTag") or Instance.new("BillboardGui")
+	billboard.Name = "ESPTag"
+	billboard.Parent = head
+	billboard.Size = UDim2.new(0, 200, 0, 50)
+	billboard.StudsOffset = Vector3.new(0, 2, 0)
+	billboard.AlwaysOnTop = true
+
+	local textLabel = billboard:FindFirstChild("TextLabel") or Instance.new("TextLabel")
+	textLabel.Name = "TextLabel"
+	textLabel.Parent = billboard
+	textLabel.BackgroundTransparency = 1
+	textLabel.Size = UDim2.new(1, 0, 1, 0)
+	textLabel.Font = Enum.Font.SourceSansBold
+	textLabel.TextSize = 14
+	textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+	textLabel.TextStrokeTransparency = 0
+
+	return textLabel
+end
+
+local function GetHeadshot(userId)
+	return Players:GetUserThumbnailAsync(userId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size420x420)
+end
+
+spawn(function()
+	local success, content = pcall(function()
+		return GetHeadshot(Player.UserId)
+	end)
+	if success then
+		PlayerIcon_1.Image = content
+	end
+	DisplayName_1.Text = Player.DisplayName
+	PlayerName_1.Text = "@" .. Player.Name
+end)
+
+task.spawn(function()
+	while true do
+		task.wait(0.2)
+		if not _G.ScriptRunning then break end
+
+		if Value_Gun and Value_Gun.Value and droppedGunPart and Player:GetAttribute("Alive") == true then
+			local character = Player.Character
+			local rootPart = character and character:FindFirstChild("HumanoidRootPart")
+
+			if rootPart and droppedGunPart.Parent then
+				local isMurdererNear = false
+
+				for _, p in pairs(game.Players:GetPlayers()) do
+					if p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+						if GetPlayerRole(p) == "Murderer" then
+							if (p.Character.HumanoidRootPart.Position - droppedGunPart.Position).Magnitude < 13 then
+								isMurdererNear = true 
+								break
+							end
+						end
+					end
+				end
+				
+				local getPlrRole = GetPlayerRole(Player)
+
+				if not isMurdererNear and Player ~= "Murderer" then
+					local previousCFrame = rootPart.CFrame
+					rootPart.CFrame = droppedGunPart.CFrame + Vector3.new(0, 1, 0)
+					task.wait(0.2)
+					rootPart.CFrame = previousCFrame
+					repeat task.wait(0.5) until not droppedGunPart or not _G.ScriptRunning
+				end
+			end
+		end
+	end
+end)
+
+task.spawn(function()
+	while task.wait(0.1) do
+		if Value_Coin and Value_Coin.Value == true and #coins > 0 and not coinFarming and Player:GetAttribute("Alive") == true then
+			local targetCoin:BasePart = coins[1]
+			
+			if targetCoin and targetCoin.Parent and targetCoin.Transparency < 1  and Player.Character and Player.Character:FindFirstChild("HumanoidRootPart") then
+				coinFarming = true
+				
+				pcall(function()
+					local root = Player.Character.HumanoidRootPart
+					
+					local tweenInfo = TweenInfo.new(farmSpeed, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut)
+					local tween = TweenService:Create(root, tweenInfo, {CFrame = targetCoin.CFrame})
+					
+					tween:Play()
+					
+					local connection
+					connection = Player:GetAttributeChangedSignal("Alive"):Connect(function()
+						if Player:GetAttribute("Alive") == false then
+							connection:Disconnect()
+							tween:Cancel()
+						end
+					end)
+					
+					tween.Completed:Wait()
+					
+					task.wait(0.1)
+				end)
+				coinFarming = false
+			else
+				table.remove(coins, 1)
+			end
+		end
+	end
+end)
+
+SteppedConnection = RunService.Stepped:Connect(function()
+	if not _G.ScriptRunning then
+		SteppedConnection:Disconnect()
+		return
+	end
+	local Character = Player.Character
+	if not Character or not Character:FindFirstChild("Humanoid") then return end
+	local Hum = Character.Humanoid
+	local Root = Character:FindFirstChild("HumanoidRootPart")
+
+	-- Noclip
+	if Value_1.Value then
+		for _, part in ipairs(Character:GetDescendants()) do
+			if part:IsA("BasePart") and part.CanCollide == true then
+				table.insert(NoclipParts, part)
+				part.CanCollide = false
+			end
+		end
+	end
+
+	-- Fly
+	if Value_2.Value and Root then
+		local Cam = workspace.CurrentCamera
+		local bv = Root:FindFirstChild("FlyVelocity") or Instance.new("BodyVelocity", Root)
+		bv.Name = "FlyVelocity"
+		bv.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+
+		local bg = Root:FindFirstChild("FlyGyro") or Instance.new("BodyGyro", Root)
+		bg.Name = "FlyGyro"
+		bg.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+		bg.P = 3000
+		bg.CFrame = Cam.CFrame
+
+		local direction = Vector3.new(0, 0, 0)
+		if UserInputService:IsKeyDown(Enum.KeyCode.W) then direction = direction + Cam.CFrame.LookVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.S) then direction = direction - Cam.CFrame.LookVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.A) then direction = direction - Cam.CFrame.RightVector end
+		if UserInputService:IsKeyDown(Enum.KeyCode.D) then direction = direction + Cam.CFrame.RightVector end
+
+		if direction.Magnitude > 0 then
+			bv.Velocity = direction.Unit * flySpeed
+		else
+			bv.Velocity = Vector3.new(0, 0.1, 0)
+		end
+
+		Hum:ChangeState(Enum.HumanoidStateType.Physics)
+	else
+		if Root then
+			local oldBV = Root:FindFirstChild("FlyVelocity")
+			local oldBG = Root:FindFirstChild("FlyGyro")
+			if oldBV then oldBV:Destroy() end
+			if oldBG then oldBG:Destroy() end
+		end
+
+		if Hum:GetState() == Enum.HumanoidStateType.Physics then
+			Hum:ChangeState(Enum.HumanoidStateType.GettingUp)
+		end
+	end
+
+	-- ESP
+	for _, p in pairs(Players:GetPlayers()) do
+		if p ~= Player and p.Character and p.Character:FindFirstChild("HumanoidRootPart") then
+			local role = GetPlayerRole(p)
+			local char = p.Character
+			local root = char.HumanoidRootPart
+			local head = char:FindFirstChild("Head")
+
+			local hl = char:FindFirstChild("Highlight") or Instance.new("Highlight", char)
+
+			if role == "Innocent" and Value_3.Value then
+				hl.Enabled = true
+				hl.FillColor = Color3.fromRGB(61, 218, 66) 
+			elseif role == "Sheriff" and Value_Sheriff.Value then
+				hl.Enabled = true
+				hl.FillColor = Color3.fromRGB(0, 170, 255)
+			elseif role == "Murderer" and Value_Murderer.Value then
+				hl.Enabled = true
+				hl.FillColor = Color3.fromRGB(232, 70, 70)
+			else
+				hl.Enabled = false
+			end
+
+			hl.OutlineColor = Color3.fromRGB(255, 255, 255)
+			hl.FillTransparency = 0.5
+
+			if head then
+				local billboard = head:FindFirstChild("ESPTag")
+
+				if Value_Names.Value or Value_Distance.Value then
+					if not billboard then
+						billboard = Instance.new("BillboardGui")
+						billboard.Name = "ESPTag"
+						billboard.Parent = head
+						billboard.Size = UDim2.new(0, 200, 0, 50)
+						billboard.StudsOffset = Vector3.new(0, 2, 0)
+						billboard.AlwaysOnTop = true
+
+						local textLabel = Instance.new("TextLabel", billboard)
+						textLabel.BackgroundTransparency = 1
+						textLabel.Size = UDim2.new(1, 0, 1, 0)
+						textLabel.Font = Enum.Font.SourceSansBold
+						textLabel.TextSize = 14
+						textLabel.TextStrokeTransparency = 0
+					end
+
+					local textLabel = billboard.TextLabel
+					local content = ""
+
+					if Value_Names.Value then
+						content = p.DisplayName
+					end
+
+					if Value_Distance.Value then
+						local distance = math.floor((Player.Character.HumanoidRootPart.Position - root.Position).Magnitude)
+						if content ~= "" then
+							content = content .. " [" .. distance .. "m]"
+						else
+							content = distance .. "m"
+						end
+					end
+
+					textLabel.Text = content
+					textLabel.TextColor3 = hl.FillColor
+					textLabel.Visible = true
+				else
+					if billboard then
+						billboard.TextLabel.Visible = false
+					end
+				end
+			end
+		end
+	end
+	
+	if droppedGunPart and droppedGunPart.Parent and Value_GunESP.Value then
+		isEspClean = false
+
+		-- Highlight
+		local highlight = droppedGunPart:FindFirstChild("GunHighlight") or Instance.new("Highlight", droppedGunPart)
+		highlight.Name = "GunHighlight"
+		highlight.FillColor = Color3.fromRGB(255, 255, 0)
+		highlight.Enabled = true
+
+		-- Billboard Tag
+		local billboard = droppedGunPart:FindFirstChild("GunTag") or Instance.new("BillboardGui", droppedGunPart)
+		billboard.Name = "GunTag"
+		billboard.Size = UDim2.new(0, 200, 0, 50)
+		billboard.AlwaysOnTop = true
+		billboard.Enabled = true
+
+		local label = billboard:FindFirstChild("TextLabel") or Instance.new("TextLabel", billboard)
+		label.BackgroundTransparency = 1
+		label.Size = UDim2.new(1, 0, 1, 0)
+		label.TextColor3 = Color3.fromRGB(85, 170, 255)
+		label.TextScaled = true
+		label.Font = Enum.Font.SourceSansBold
+
+		local distance = math.floor((Player.Character.HumanoidRootPart.Position - droppedGunPart.Position).Magnitude)
+		label.Text = "GUN [" .. distance .. "m]"
+	else
+		-- Temizlik (FPS Koruma)
+		if not isEspClean then
+			for _, v in pairs(workspace:GetDescendants()) do
+				if v.Name == "GunHighlight" or v.Name == "GunTag" then v:Destroy() end
+			end
+			isEspClean = true
+		end
+	end
+	
+	local currentMurderer = nil
+	local currentSheriff = nil
+
+	for _, p in pairs(Players:GetPlayers()) do
+		local role = GetPlayerRole(p)
+		if role == "Murderer" then
+			currentMurderer = p
+		elseif role == "Sheriff" then
+			currentSheriff = p
+		end
+	end
+
+	if currentMurderer then
+		local success, content = pcall(function() return GetHeadshot(currentMurderer.UserId) end)
+		if success then 
+			Icon_1.Image = content 
+			Icon_1.ImageTransparency = 0
+		end
+	else
+		Icon_1.Image = ""
+		Icon_1.ImageTransparency = 0.5
+	end
+
+	if currentSheriff then
+		local success, content = pcall(function() return GetHeadshot(currentSheriff.UserId) end)
+		if success then 
+			Icon_2.Image = content 
+			Icon_2.ImageTransparency = 0
+		end
+	else
+		Icon_2.Image = "" 
+		Icon_2.ImageTransparency = 0.5
+	end
+end)
+
+workspace.DescendantAdded:Connect(function(descendant)
+	observeDroppedGun(descendant)
+	if descendant:IsA("BasePart") then
+		if descendant.Name:find("Coin") then
+			if descendant.Transparency < 1 and not descendant:FindFirstAncestorWhichIsA("Model"):FindFirstChild("Humanoid") then
+				table.insert(coins, descendant)
+			end
+		end
+	end
+end)
+workspace.DescendantRemoving:Connect(function(obj)
+	if obj == droppedGunPart then
+		droppedGunPart = nil
+		print("Dropped gun removed from workspace")
+	end
+	
+	local index = table.find(coins, obj)
+	if index then
+		table.remove(coins, index)
+	end
+end)
